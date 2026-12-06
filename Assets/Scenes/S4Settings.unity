@@ -359,7 +359,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 1603323754486346343}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!4 &945067749
@@ -476,11 +476,20 @@ PrefabInstance:
       propertyPath: m_Text
       value: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438"
       objectReference: {fileID: 0}
+    - target: {fileID: 6689351292665843244, guid: 712fb1d0979aef743b57d7c3d785256d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 712fb1d0979aef743b57d7c3d785256d, type: 3}
 --- !u!224 &1603323754486346342 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1588615174373214096, guid: 712fb1d0979aef743b57d7c3d785256d, type: 3}
+  m_PrefabInstance: {fileID: 1603323754486346341}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1603323754486346343 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8379854373220497909, guid: 712fb1d0979aef743b57d7c3d785256d, type: 3}
   m_PrefabInstance: {fileID: 1603323754486346341}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7223542183206864107
