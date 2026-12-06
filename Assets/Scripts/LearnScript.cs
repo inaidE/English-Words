@@ -30,9 +30,14 @@ public class LearnScript : MonoBehaviour
 
         if (transform.childCount > 0)
         {
-            es.SetSelectedGameObject(
-                transform.GetChild(0).gameObject);
+            es.SetSelectedGameObject(transform.GetChild(data.S1ItemIndex).gameObject);
         }
+
+        var scrollbar = GameObject.Find("Scrollbar Vertical").GetComponent<Scrollbar>();
+
+        scrollbar.value = data.S1ScrollbarValue;
+
+        scrollbar.onValueChanged.AddListener(v => data.S1ScrollbarValue = v);
     }
 
     void OnValueChangeHandler(int i)
