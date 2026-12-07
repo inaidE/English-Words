@@ -26,4 +26,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/S6Learn2.unity
     guid: b5c56d6cd19aff4448b6f83ee58bea5b
+  - enabled: 1
+    path: Assets/Scenes/S7Control2.unity
+    guid: ba120d7be1796af4ca11cf5e4427b2bf
   m_configObjects: {}
