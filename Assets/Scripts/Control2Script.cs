@@ -92,5 +92,9 @@ public class Control2Script : MonoBehaviour
         }
     }
 
-    void OnDestroy() => data.SaveResult();
+    void OnDestroy()
+    {
+        data.SaveResult();
+        data.SavePrefs();
+    }
 }

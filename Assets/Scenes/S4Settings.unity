@@ -2870,7 +2870,8 @@ PrefabInstance:
       propertyPath: m_FontData.m_FontSize
       value: 9
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -4631434883980009619, guid: 240307b87567e924e956511d61f2d324, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 240307b87567e924e956511d61f2d324, type: 3}
 --- !u!224 &1762141919 stripped
 RectTransform:

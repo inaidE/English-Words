@@ -6,6 +6,7 @@ public class HeaderScript : MonoBehaviour
 {
     Button lBut, rBut;
     int curInd;
+    public DataScript data;
 
     void Start()
     {
@@ -38,6 +39,8 @@ public class HeaderScript : MonoBehaviour
             && rBut.IsActive() && rBut.interactable)
             rBut.onClick.Invoke();
     }
+
+    void OnDestroy() => data.SavePrefs();
 
     public void OnClickHandler(int index)
     {
