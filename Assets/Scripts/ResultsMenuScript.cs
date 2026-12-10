@@ -10,6 +10,14 @@ public class ResultsMenuScript : MenuScript
             "Удалить все результаты"
         }, MenuHandler);
 
+        var resultsScript = mainCanvas.GetComponentInChildren<ResultsScript>();
+
+        if (resultsScript.data.ResultCount == 0)
+        {
+            DisableMenuItem(0);
+            DisableMenuItem(1);
+        }
+
         base.Start();
     }
 
@@ -38,6 +46,11 @@ public class ResultsMenuScript : MenuScript
         }
 
         if (emptyResults)
+        {
             es.SetSelectedGameObject(GameObject.Find("HLButton"));
+
+            DisableMenuItem(0);
+            DisableMenuItem(1);
+        }
     }
 }

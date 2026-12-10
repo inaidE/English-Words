@@ -65,8 +65,16 @@ public class MenuScript : MonoBehaviour
 
         gameObject.SetActive(true);
 
-        es.SetSelectedGameObject(
-            menuPanel.GetChild(0).gameObject);
+        for (int i = 0; i < menuPanel.childCount; i++)
+        {
+            if (menuPanel.GetChild(i).GetComponent<Button>().interactable)
+            {
+                es.SetSelectedGameObject(
+                    menuPanel.GetChild(i).gameObject);
+
+                break;
+            }
+        }
     }
 
     void CloseMenu()
@@ -83,5 +91,17 @@ public class MenuScript : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
             CloseMenu();
+    }
+
+    public void DisableMenuItem(int index)
+    {
+        if (index >= 0 && index < menuPanel.childCount - 1)
+            menuPanel.GetChild(index).GetComponent<Button>().interactable = false;
+    }
+
+    public void EnableMenuItem(int index)
+    {
+        if (index >= 0 && index < menuPanel.childCount - 1)
+            menuPanel.GetChild(index).GetComponent<Button>().interactable = true;
     }
 }
