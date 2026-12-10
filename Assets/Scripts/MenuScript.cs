@@ -60,6 +60,7 @@ public class MenuScript : MonoBehaviour
         }
 
         mainCanvasGroup.interactable = false;
+        mainCanvasGroup.blocksRaycasts = false;
         mainSelectedObject = es.currentSelectedGameObject;
 
         gameObject.SetActive(true);
@@ -73,11 +74,12 @@ public class MenuScript : MonoBehaviour
         gameObject.SetActive(false);
 
         mainCanvasGroup.interactable = true;
+        mainCanvasGroup.blocksRaycasts = true;
 
         es.SetSelectedGameObject(mainSelectedObject);
     }
 
-    protected void Update()
+    protected void LateUpdate()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
             CloseMenu();
