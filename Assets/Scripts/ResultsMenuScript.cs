@@ -1,7 +1,13 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ResultsMenuScript : MenuScript
 {
+    public Canvas dialogCanvas;
+
+    DialogScript dialog;
+    ResultsScript resultsScript;
+
     protected new void Start()
     {
         InitMenu(new string[]
@@ -10,7 +16,10 @@ public class ResultsMenuScript : MenuScript
             "Удалить все результаты"
         }, MenuHandler);
 
-        var resultsScript = mainCanvas.GetComponentInChildren<ResultsScript>();
+        dialog = dialogCanvas.GetComponent<DialogScript>();
+
+        resultsScript =
+            mainCanvas.GetComponentInChildren<ResultsScript>();
 
         if (resultsScript.data.ResultCount == 0)
         {
@@ -21,36 +30,70 @@ public class ResultsMenuScript : MenuScript
         base.Start();
     }
 
+    void DisableAll()
+    {
+        UpdateHeaderNavigation(null);
+
+        es.SetSelectedGameObject(GameObject.Find("HLButton"));
+
+        DisableMenuItem(0);
+        DisableMenuItem(1);
+    }
+
+    void UpdateHeaderNavigation(Button firstResult)
+    {
+        resultsScript.data.SetNavigationDown(
+            GameObject.Find("HLButton").GetComponent<Button>(),
+            firstResult);
+
+        resultsScript.data.SetNavigationDown(
+            GameObject.Find("HRButton").GetComponent<Button>(),
+            firstResult);
+    }
+
     void MenuHandler(int n)
     {
-        var content = GameObject.Find("Content").transform;
-        var emptyResults = false;
-
         if (n == 0)
         {
+            var content = GameObject.Find("Content").transform;
+
             if (content.childCount > 0)
                 Destroy(content.GetChild(0).gameObject);
 
             if (content.childCount > 1)
-                es.SetSelectedGameObject(
-                    content.GetChild(1).gameObject);
+            {
+                var next = content.GetChild(1)
+                    .GetComponent<Button>();
+
+                UpdateHeaderNavigation(next);
+
+                es.SetSelectedGameObject(next.gameObject);
+            }
             else
-                emptyResults = true;
+                DisableAll();
         }
         else if (n == 1)
         {
-            for (int i = 0; i < content.childCount; i++)
-                Destroy(content.GetChild(i).gameObject);
-
-            emptyResults = true;
+            dialog.ShowDialog(
+                "Подтверждение",
+                "Удалить всю информацию\nо результатах тестирования?",
+                new string[] { "Да", "Нет" },
+                DeleteAllHandler,
+                1,
+                1);
         }
+    }
 
-        if (emptyResults)
-        {
-            es.SetSelectedGameObject(GameObject.Find("HLButton"));
+    void DeleteAllHandler(int n)
+    {
+        if (n == 1)
+            return;
 
-            DisableMenuItem(0);
-            DisableMenuItem(1);
-        }
+        var content = GameObject.Find("Content").transform;
+
+        for (int i = 0; i < content.childCount; i++)
+            Destroy(content.GetChild(i).gameObject);
+
+        DisableAll();
     }
 }

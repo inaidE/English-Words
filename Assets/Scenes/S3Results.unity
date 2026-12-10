@@ -662,6 +662,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainCanvas: {fileID: 436464361}
   menuItem: {fileID: 517130680989941141, guid: d62209703e4a703469452743c97ef3b8, type: 3}
+  dialogCanvas: {fileID: 1428542680}
 --- !u!1 &436464358
 GameObject:
   m_ObjectHideFlags: 0
@@ -869,6 +870,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   data: {fileID: 11400000, guid: 6c26e953fd4f6bf41a2a508240c90a96, type: 2}
+  dialog: {fileID: 1428542682}
 --- !u!1 &512109343
 GameObject:
   m_ObjectHideFlags: 0

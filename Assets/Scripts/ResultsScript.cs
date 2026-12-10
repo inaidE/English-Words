@@ -5,6 +5,7 @@ using UnityEngine.EventSystems;
 public class ResultsScript : MonoBehaviour
 {
     public DataScript data;
+    public DialogScript dialog;
 
     void Start()
     {
@@ -19,6 +20,8 @@ public class ResultsScript : MonoBehaviour
 
             b.transform.SetParent(transform);
             b.transform.localScale = Vector2.one;
+
+            SetItemHandler(b, i);
         }
 
         var es = GameObject.Find("EventSystem")
@@ -37,5 +40,13 @@ public class ResultsScript : MonoBehaviour
         data.SetNavigationDown(
             GameObject.Find("HLButton").GetComponent<Button>(),
             child0);
+    }
+
+    void SetItemHandler(Button b, int i)
+    {
+        b.onClick.AddListener(() =>
+            dialog.ShowDialog(
+                "Информация о тесте",
+                data.CompleteResultInfo(i)));
     }
 }
