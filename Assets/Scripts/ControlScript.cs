@@ -22,6 +22,7 @@ public class ControlScript : MonoBehaviour
 
         checkedItems = data.TestTopics;
         hRButton = GameObject.Find("HRButton").GetComponent<Button>();
+        hRButton.interactable = checkedItems.Count > 0;
         for (int i = 0; i < data.TopicCount; i++)
         {
             var t = Instantiate(mainToggle);
