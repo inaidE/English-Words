@@ -124,6 +124,7 @@ public class DataScript : ScriptableObject
 
     public bool OptAudioEnRu;
     public int OptTopicName;
+    public int OptVolume = 10;
 
     [SerializeField] string[] testTopics = new string[4] { "1", "1", "1", "1" };
 
@@ -212,6 +213,8 @@ public class DataScript : ScriptableObject
 
         audio.clip = Resources.Load<AudioClip>(
             "Sounds/" + words[wordIndex].Au.Replace('\\', '/'));
+
+        audio.volume = OptVolume / 10.0f;
 
         audio.Play();
     }
