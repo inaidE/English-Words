@@ -5,7 +5,6 @@ using UnityEngine.EventSystems;
 public class Learn2Script : MonoBehaviour
 {
     public DataScript data;
-    public Button mainButton;
 
     void Start()
     {
@@ -18,7 +17,7 @@ public class Learn2Script : MonoBehaviour
 
         for (int i = 0; i < data.WordCount; i++)
         {
-            var b = Instantiate(mainButton);
+            var b = Instantiate(data.mainButton);
 
             b.GetComponentInChildren<Text>().text = data.Word(i);
             b.transform.SetParent(transform);

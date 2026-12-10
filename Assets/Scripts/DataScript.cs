@@ -126,6 +126,8 @@ public class DataScript : ScriptableObject
     public int OptTopicName;
     public int OptVolume = 10;
 
+    public Button mainButton;
+
     [SerializeField] string[] testTopics = new string[4] { "1", "1", "1", "1" };
 
     public SortedSet<int> TestTopics
@@ -138,6 +140,29 @@ public class DataScript : ScriptableObject
                 .Split(',').Select(e => int.Parse(e) - 1));
         }
         set => testTopics[level] = string.Join(",", value.Select(e => e + 1));
+    }
+
+    public int OptMainButtonFontSize
+    {
+        get => mainButton.GetComponentInChildren<Text>().fontSize;
+        set => mainButton.GetComponentInChildren<Text>().fontSize = value;
+    }
+
+    public int GetHeight(Component comp) =>
+        (int)comp.GetComponent<RectTransform>().sizeDelta.y;
+
+    public void SetHeight(Component comp, int value)
+    {
+        RectTransform rt = comp.GetComponent<RectTransform>();
+        Vector2 sd = rt.sizeDelta;
+        sd.y = value;
+        rt.sizeDelta = sd;
+    }
+
+    public int OptMainButtonHeight
+    {
+        get => GetHeight(mainButton);
+        set => SetHeight(mainButton, value);
     }
 
     public string TestTopicsToString() => testTopics[level];
@@ -155,6 +180,8 @@ public class DataScript : ScriptableObject
     {
         data = new List<string>(Resources.LoadAll<TextAsset>("Data")
             .Select(e => e.name));
+
+        LoadPrefabs();
 
         SetLevel(level);
     }
@@ -217,6 +244,11 @@ public class DataScript : ScriptableObject
         audio.volume = OptVolume / 10.0f;
 
         audio.Play();
+    }
+
+    void LoadPrefabs()
+    {
+        mainButton = Resources.Load<GameObject>("Prefabs/MainButton").GetComponent<Button>();
     }
 
     public void SetNavigationDown(Selectable from, Selectable to)
